@@ -42,6 +42,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -111,7 +112,14 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 
 USE_TZ = True
+# Autorise React (souvent sur le port 5173 avec Vite ou 3000 avec CRA)
+CORS_ALLOW_ALL_ORIGINS = True 
 
+# Optionnel : Si vous voulez être plus précis plus tard :
+# CORS_ALLOWED_ORIGINS = [
+#     "http://localhost:5173",
+#     "http://localhost:3000",
+# ]
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/

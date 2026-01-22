@@ -3,7 +3,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 import logging
-from .apps import ApiConfig
+from django.apps import apps
 from .utils import FruitClassifier
 from .serializers import FruitImageSerializer
 
@@ -23,7 +23,11 @@ class FruitPredictionView(APIView):
 
         # 2. Récupération des données validées
         image_file = serializer.validated_data['image']
-        model = ApiConfig.model
+        
+        api_config = apps.get_app_config('api')
+    
+    # On accède à l'attribut 'model' que vous avez défini dans votre classe ApiConfig
+        model = api_config.cnn_model
         
         if model is None:
             return Response({"error": "Modèle non chargé"}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
